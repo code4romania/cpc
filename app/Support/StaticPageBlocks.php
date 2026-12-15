@@ -9,6 +9,11 @@ use Illuminate\Support\Str;
 class StaticPageBlocks
 {
     /**
+     * The support lines, in the order they are shown.
+     */
+    public const SUPPORT_LINES = ['anitp', '116111', 'emergency'];
+
+    /**
      * @return list<array{key: string, lang: string, rows: int, slug: string}>
      */
     public static function fields(string $slug): array
@@ -93,7 +98,7 @@ class StaticPageBlocks
 
         $fields[] = ['key' => 'support_title', 'lang' => 'support_lines.title', 'rows' => 2, 'slug' => 'home'];
 
-        foreach (['119', '116111', 'anitp', '112'] as $line) {
+        foreach (self::SUPPORT_LINES as $line) {
             foreach (['number' => 2, 'name' => 2, 'detail' => 3] as $part => $rows) {
                 $fields[] = [
                     'key' => "support_{$line}_{$part}",

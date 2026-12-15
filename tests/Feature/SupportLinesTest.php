@@ -15,6 +15,11 @@ test('support lines appear on the home, about, and contact pages', function () {
             ->toContain('Telefonul Copilului');
     }
 
+    expect(strpos($home, 'TelVerde ANITP'))->toBeLessThan(strpos($home, 'Telefonul Copilului'))
+        ->and(strpos($home, 'Telefonul Copilului'))->toBeLessThan(strpos($home, 'Linii de urgență'))
+        ->and($home)->toContain('href="tel:112"')->toContain('href="tel:119"')
+        ->and($home)->toContain('Pentru cazuri de pericol iminent');
+
     expect(strpos($home, 'Linii de sprijin'))->toBeLessThan(strpos($home, __('home.featured_title', [], 'ro')))
         ->and(strpos($about, __('about.notice_title', [], 'ro')))->toBeLessThan(strpos($about, 'Linii de sprijin'))
         ->and(strpos($contact, 'Linii de sprijin'))->toBeLessThan(strpos($contact, __('contact.organizations.anitp.name', [], 'ro')));
