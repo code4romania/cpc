@@ -61,7 +61,7 @@ new #[Layout('layouts.app')] #[Title('Organizations')] class extends Component
     public function organizations(): LengthAwarePaginator
     {
         return Organization::published()
-            ->with('county')
+            ->with(['county', 'media', 'locations'])
             ->when($this->search, function ($query): void {
                 $term = '%'.$this->search.'%';
                 $jsonTerm = '%'.trim(json_encode($this->search), '"').'%';
@@ -139,15 +139,14 @@ new #[Layout('layouts.app')] #[Title('Organizations')] class extends Component
                     wire:key="organization-{{ $organization->id }}"
                     :name="$organization->name"
                     :description="$organization->description"
-                    :address="$organization->address"
+                    :locations="$organization->locations->map->only(['name', 'address', 'phones', 'emails'])->all()"
                     :city="$organization->city"
                     :state="$organization->county?->name"
-                    :phone="$organization->phone"
-                    :email="$organization->email"
                     :website="$organization->website"
                     :hours="$organization->hours"
                     :services="$organization->services ?? []"
                     :organization-type="$organization->organization_type?->value"
+                    :logo-url="$organization->logo_url"
                 />
             @empty
                 <x-ui.card class="md:col-span-2 p-12 text-center">{{ __('organizations.none') }}</x-ui.card>

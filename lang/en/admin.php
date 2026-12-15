@@ -10,6 +10,11 @@ return [
         'moderation' => 'Moderation',
     ],
     'fields' => [
+        'locations' => 'Locations',
+        'location_name' => 'Location name',
+        'address' => 'Address',
+        'phones' => 'Phone numbers',
+        'email_addresses' => 'Email addresses',
         'email_address' => 'Email address',
         'category' => 'Category',
         'county' => 'County',
@@ -22,6 +27,13 @@ return [
         'access_levels' => 'Access level',
         'approve' => 'Accept',
         'reject' => 'Reject',
+    ],
+    'actions' => [
+        'add_location' => 'Add location',
+    ],
+    'help' => [
+        'location_name' => 'Optional, for example "Head office" or "Cluj branch".',
+        'add_with_enter' => 'Type and press Enter',
     ],
     'tabs' => [
         'response' => 'Submitted response',
