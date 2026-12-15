@@ -11,14 +11,14 @@
     ];
 @endphp
 
-<header class="bg-navy border-b border-primary sticky top-0 z-50" x-data="{ mobileOpen: false, langOpen: false }">
+<header class="bg-surface border-b border-[color:var(--color-border)] shadow-sm sticky top-0 z-50" x-data="{ mobileOpen: false, langOpen: false }">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center h-16">
+        <div class="flex justify-between items-center h-20">
             <a href="{{ localized_route('home') }}" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
-                <img src="{{ asset('images/brand/logo.png') }}" alt="" class="h-10 w-10 rounded-lg bg-white object-contain">
+                <img src="{{ asset('images/brand/logo.png') }}" alt="" class="h-14 w-14 object-contain">
                 <div>
-                    <div class="font-bold text-white text-sm leading-tight">{{ __('footer.brand') }}</div>
-                    <div class="text-xs text-white">{{ __('footer.brand_sub') }}</div>
+                    <div class="font-bold text-navy text-base leading-tight">{{ __('footer.brand') }}</div>
+                    <div class="text-sm text-navy">{{ __('footer.brand_sub') }}</div>
                 </div>
             </a>
 
@@ -28,8 +28,8 @@
                         <a href="{{ localized_route($link['route']) }}"
                            @class([
                                'block px-3 py-2 rounded-lg font-medium transition-colors',
-                               'text-white bg-primary/60' => request()->routeIs($link['route']),
-                               'text-white hover:bg-primary/40' => ! request()->routeIs($link['route']),
+                               'text-white bg-navy' => request()->routeIs($link['route']),
+                               'text-navy hover:bg-surface-muted' => ! request()->routeIs($link['route']),
                            ])>
                             {{ $link['label'] }}
                         </a>
@@ -41,32 +41,32 @@
                         <a href="{{ localized_route('portal.index') }}"
                            @class([
                                'px-3 py-2 rounded-lg font-medium transition-colors',
-                               'text-white bg-primary/60' => request()->routeIs('portal.*'),
-                               'text-white hover:bg-primary/40' => ! request()->routeIs('portal.*'),
+                               'text-white bg-navy' => request()->routeIs('portal.*'),
+                               'text-navy hover:bg-surface-muted' => ! request()->routeIs('portal.*'),
                            ])>
                             {{ __('auth.portal_nav') }}
                         </a>
                     @elseif (auth()->user()->isProfessional())
-                        <a href="{{ localized_route('auth.pending') }}" class="px-3 py-2 rounded-lg font-medium text-white hover:bg-primary/40">
+                        <a href="{{ localized_route('auth.pending') }}" class="px-3 py-2 rounded-lg font-medium text-navy hover:bg-surface-muted">
                             {{ __('auth.pending_title') }}
                         </a>
                     @elseif (auth()->user()->isApprovedOrganizationAccount())
-                        <a href="{{ localized_route('account.index') }}" class="px-3 py-2 rounded-lg font-medium text-white hover:bg-primary/40">
+                        <a href="{{ localized_route('account.index') }}" class="px-3 py-2 rounded-lg font-medium text-navy hover:bg-surface-muted">
                             {{ __('auth.account_title') }}
                         </a>
                     @endif
 
                     <form method="POST" action="{{ url('/logout') }}">
                         @csrf
-                        <button type="submit" class="px-3 py-2 rounded-lg font-medium text-white hover:bg-primary/40">
+                        <button type="submit" class="px-3 py-2 rounded-lg font-medium text-navy hover:bg-surface-muted">
                             {{ __('auth.logout') }}
                         </button>
                     </form>
                 @else
-                    <a href="{{ localized_route('login') }}" class="px-3 py-2 rounded-lg font-medium text-white hover:bg-primary/40">
+                    <a href="{{ localized_route('login') }}" class="px-3 py-2 rounded-lg font-medium text-navy hover:bg-surface-muted">
                         {{ __('auth.login_nav') }}
                     </a>
-                    <a href="{{ localized_route('register') }}" class="px-3 py-2 rounded-lg font-medium text-white hover:bg-primary/40">
+                    <a href="{{ localized_route('register') }}" class="px-3 py-2 rounded-lg font-medium text-navy hover:bg-surface-muted">
                         {{ __('auth.register_nav') }}
                     </a>
                 @endauth
@@ -75,7 +75,7 @@
             </div>
 
             <button type="button"
-                    class="md:hidden p-2 rounded-lg hover:bg-primary/40 text-white"
+                    class="md:hidden p-2 rounded-lg hover:bg-surface-muted text-navy"
                     @click="mobileOpen = !mobileOpen"
                     :aria-expanded="mobileOpen"
                     aria-label="{{ __('nav.menu_toggle') }}">
@@ -84,13 +84,13 @@
             </button>
         </div>
 
-        <nav x-show="mobileOpen" x-cloak class="md:hidden py-4 border-t border-primary" aria-label="Mobile">
+        <nav x-show="mobileOpen" x-cloak class="md:hidden py-4 border-t border-[color:var(--color-border)]" aria-label="Mobile">
             @foreach ($navLinks as $link)
                 <a href="{{ localized_route($link['route']) }}"
                    @class([
                        'block py-2 px-4 text-sm font-medium rounded-lg mb-1',
-                       'text-white bg-primary' => request()->routeIs($link['route']),
-                       'text-white hover:bg-primary/40' => ! request()->routeIs($link['route']),
+                       'text-white bg-navy' => request()->routeIs($link['route']),
+                       'text-navy hover:bg-surface-muted' => ! request()->routeIs($link['route']),
                    ])
                    @click="mobileOpen = false">
                     {{ $link['label'] }}
@@ -99,35 +99,35 @@
 
             @auth
                 @if (auth()->user()->isVerifiedProfessional())
-                    <a href="{{ localized_route('portal.index') }}" class="block py-2 px-4 text-sm font-medium rounded-lg mb-1 text-white hover:bg-primary/40" @click="mobileOpen = false">
+                    <a href="{{ localized_route('portal.index') }}" class="block py-2 px-4 text-sm font-medium rounded-lg mb-1 text-navy hover:bg-surface-muted" @click="mobileOpen = false">
                         {{ __('auth.portal_nav') }}
                     </a>
                 @elseif (auth()->user()->isProfessional())
-                    <a href="{{ localized_route('auth.pending') }}" class="block py-2 px-4 text-sm font-medium rounded-lg mb-1 text-white hover:bg-primary/40" @click="mobileOpen = false">
+                    <a href="{{ localized_route('auth.pending') }}" class="block py-2 px-4 text-sm font-medium rounded-lg mb-1 text-navy hover:bg-surface-muted" @click="mobileOpen = false">
                         {{ __('auth.pending_title') }}
                     </a>
                 @elseif (auth()->user()->isApprovedOrganizationAccount())
-                    <a href="{{ localized_route('account.index') }}" class="block py-2 px-4 text-sm font-medium rounded-lg mb-1 text-white hover:bg-primary/40" @click="mobileOpen = false">
+                    <a href="{{ localized_route('account.index') }}" class="block py-2 px-4 text-sm font-medium rounded-lg mb-1 text-navy hover:bg-surface-muted" @click="mobileOpen = false">
                         {{ __('auth.account_title') }}
                     </a>
                 @endif
                 <form method="POST" action="{{ url('/logout') }}" class="px-4">
                     @csrf
-                    <button type="submit" class="block w-full text-left py-2 text-sm font-medium text-white">
+                    <button type="submit" class="block w-full text-left py-2 text-sm font-medium text-navy">
                         {{ __('auth.logout') }}
                     </button>
                 </form>
             @else
-                <a href="{{ localized_route('login') }}" class="block py-2 px-4 text-sm font-medium rounded-lg mb-1 text-white hover:bg-primary/40">
+                <a href="{{ localized_route('login') }}" class="block py-2 px-4 text-sm font-medium rounded-lg mb-1 text-navy hover:bg-surface-muted">
                     {{ __('auth.login_nav') }}
                 </a>
-                <a href="{{ localized_route('register') }}" class="block py-2 px-4 text-sm font-medium rounded-lg mb-1 text-white hover:bg-primary/40">
+                <a href="{{ localized_route('register') }}" class="block py-2 px-4 text-sm font-medium rounded-lg mb-1 text-navy hover:bg-surface-muted">
                     {{ __('auth.register_nav') }}
                 </a>
             @endauth
 
-            <div class="mt-4 pt-4 border-t border-primary px-4">
-                <p class="text-xs text-white mb-2">{{ __('nav.language') }}</p>
+            <div class="mt-4 pt-4 border-t border-[color:var(--color-border)] px-4">
+                <p class="text-xs text-muted mb-2">{{ __('nav.language') }}</p>
                 <livewire:language-switcher :mobile="true" />
             </div>
         </nav>

@@ -64,11 +64,12 @@ test('homepage shows at most six featured resources', function () {
     $response->assertDontSee($resources->last()->title_ro, false);
 });
 
-test('public navigation and homepage header use white text', function () {
+test('public navigation uses navy text and the homepage header uses white text', function () {
     $response = $this->get('/ro');
 
     $response->assertOk();
-    $response->assertSee('text-white hover:bg-primary/40', false);
+    $response->assertSee('text-navy hover:bg-surface-muted', false);
+    $response->assertDontSee('text-white hover:bg-primary/40', false);
     $response->assertSee('text-xl md:text-2xl mb-8 text-white', false);
     $response->assertSee('!text-navy', false);
     $response->assertDontSee('text-xl md:text-2xl mb-8 text-muted', false);
