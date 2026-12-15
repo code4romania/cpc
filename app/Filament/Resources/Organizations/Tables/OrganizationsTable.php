@@ -29,16 +29,13 @@ class OrganizationsTable
                     ->badge()
                     ->formatStateUsing(fn (OrganizationType $state): string => $state->label())
                     ->searchable(),
-                TextColumn::make('phone')
-                    ->searchable(),
-                TextColumn::make('email')
-                    ->label(__('admin.fields.email_address'))
-                    ->searchable(),
                 TextColumn::make('website')
                     ->searchable(),
                 TextColumn::make('hours')
                     ->searchable(),
-                TextColumn::make('address')
+                TextColumn::make('locations.address')
+                    ->label(__('admin.fields.locations'))
+                    ->listWithLineBreaks()
                     ->searchable(),
                 IconColumn::make('is_published')
                     ->boolean(),

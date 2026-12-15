@@ -10,6 +10,11 @@ return [
         'moderation' => 'Moderare',
     ],
     'fields' => [
+        'locations' => 'Locații',
+        'location_name' => 'Nume locație',
+        'address' => 'Adresă',
+        'phones' => 'Telefoane',
+        'email_addresses' => 'Adrese email',
         'email_address' => 'Adresă email',
         'category' => 'Categorie',
         'county' => 'Județ',
@@ -22,6 +27,13 @@ return [
         'access_levels' => 'Nivel de acces',
         'approve' => 'Acceptă',
         'reject' => 'Respinge',
+    ],
+    'actions' => [
+        'add_location' => 'Adaugă locație',
+    ],
+    'help' => [
+        'location_name' => 'Opțional, de exemplu „Sediul central” sau „Filiala Cluj”.',
+        'add_with_enter' => 'Scrie și apasă Enter',
     ],
     'tabs' => [
         'response' => 'Răspuns trimis',

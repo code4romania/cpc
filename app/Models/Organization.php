@@ -10,6 +10,9 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 
 #[Fillable([
     'name',
@@ -19,18 +22,17 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'county_id',
     'organization_type',
     'services',
-    'phone',
-    'email',
     'website',
     'hours',
-    'address',
     'is_published',
 ])]
-class Organization extends Model
+class Organization extends Model implements HasMedia
 {
     /** @use HasFactory<OrganizationFactory> */
     use HasFactory;
+
     use HasTranslations;
+    use InteractsWithMedia;
 
     protected function casts(): array
     {
@@ -48,7 +50,7 @@ class Organization extends Model
     }
 
     /**
-     * @param  Builder<Organization> $query
+     * @param  Builder<Organization>  $query
      * @return Builder<Organization>
      */
     public function scopePublished(Builder $query): Builder
@@ -59,5 +61,23 @@ class Organization extends Model
     public function getDescriptionAttribute(): ?string
     {
         return $this->getTranslated('description');
+    }
+
+    /**
+     * @return HasMany<OrganizationLocation, $this>
+     */
+    public function locations(): HasMany
+    {
+        return $this->hasMany(OrganizationLocation::class)->orderBy('sort_order')->orderBy('id');
+    }
+
+    public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection('logo')->singleFile();
+    }
+
+    public function getLogoUrlAttribute(): ?string
+    {
+        return $this->getFirstMediaUrl('logo') ?: null;
     }
 }

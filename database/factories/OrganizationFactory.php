@@ -32,11 +32,8 @@ class OrganizationFactory extends Factory
                 'Servicii medicale',
                 'Training și educație',
             ], fake()->numberBetween(1, 3)),
-            'phone' => fake()->phoneNumber(),
-            'email' => fake()->companyEmail(),
             'website' => fake()->optional()->url(),
             'hours' => 'Luni-Vineri 09:00-17:00',
-            'address' => fake()->address(),
             'is_published' => fake()->boolean(90),
         ];
     }

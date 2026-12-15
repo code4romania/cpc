@@ -6,6 +6,7 @@ use App\Enums\OrganizationType;
 use App\Models\County;
 use App\Models\Organization;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Schema;
 
 class OrganizationSeeder extends Seeder
 {
@@ -14,6 +15,10 @@ class OrganizationSeeder extends Seeder
      */
     public function run(): void
     {
+        if (! Schema::hasTable('organization_locations')) {
+            return;
+        }
+
         $organizations = [
             ['Safe Haven Crisis Center', 'Providing 24/7 emergency shelter, crisis intervention, and comprehensive support services for survivors of human trafficking.', 'București', ['Adăpost de urgență', 'Intervenție și combatere', 'Management de caz', 'Servicii de asistență juridică'], '+40 21 555 0123', 'info@safehaven.ro', 'www.safehaven.ro', '24/7', 'Strada Speranței 12, București', 'Organizații neguvernamentale'],
             ['Freedom Project', 'Specialized services for child trafficking survivors including therapeutic programs, educational support, and family reunification.', 'Cluj', ['Servicii de consiliere psihologică și psihoterapie', 'Training și educație', 'Management de caz', 'Servicii de cazare pe termen lung'], '+40 264 555 0456', 'contact@freedomproject.ro', 'www.freedomproject.ro', 'Luni-Vineri 9:00-18:00', 'Calea Libertății 45, Cluj-Napoca', 'Organizații neguvernamentale'],
@@ -43,7 +48,7 @@ class OrganizationSeeder extends Seeder
         $counties = County::query()->pluck('id', 'code');
 
         foreach ($organizations as [$name, $description, $city, $services, $phone, $email, $website, $hours, $address, $type]) {
-            Organization::query()->updateOrCreate(
+            $organization = Organization::query()->updateOrCreate(
                 ['name' => $name],
                 [
                     'description_ro' => $description,
@@ -52,14 +57,18 @@ class OrganizationSeeder extends Seeder
                     'county_id' => $counties->get($countyCodes[$city]),
                     'organization_type' => $organizationTypes[$type]->value,
                     'services' => $services,
-                    'phone' => $phone,
-                    'email' => $email,
                     'website' => $website,
                     'hours' => $hours,
-                    'address' => $address,
                     'is_published' => true,
                 ],
             );
+
+            $organization->locations()->delete();
+            $organization->locations()->create([
+                'address' => $address,
+                'phones' => [$phone],
+                'emails' => [$email],
+            ]);
         }
     }
 }
