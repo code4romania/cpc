@@ -23,18 +23,18 @@ new class extends Component
     @if (! $mobile)
         <button type="button"
                 @click="open = !open"
-                class="flex items-center gap-2 px-3 py-2 text-white hover:bg-primary/40 rounded-lg transition-colors border border-primary">
+                class="flex items-center gap-2 px-3 py-2 text-navy hover:bg-surface-muted rounded-lg transition-colors border border-[color:var(--color-border)]">
             <span class="text-lg">{{ $this->currentLocale() === 'en' ? '🇬🇧' : '🇷🇴' }}</span>
             <span class="text-sm font-medium uppercase">{{ $this->currentLocale() }}</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </button>
-        <div x-show="open" x-cloak @click.outside="open = false" class="absolute right-0 mt-2 w-40 bg-navy rounded-lg shadow-lg border border-primary py-1 z-50">
+        <div x-show="open" x-cloak @click.outside="open = false" class="absolute right-0 mt-2 w-40 bg-surface rounded-lg shadow-lg border border-[color:var(--color-border)] py-1 z-50">
             @foreach (config('cpc.supported_locales', ['ro', 'en']) as $locale)
                 <a href="{{ locale_switch_url($locale) }}"
                    @class([
                        'w-full flex items-center gap-3 px-4 py-2 text-sm',
-                       'bg-primary/40 text-white' => $this->currentLocale() === $locale,
-                       'text-white hover:bg-primary/40' => $this->currentLocale() !== $locale,
+                       'bg-surface-muted text-navy' => $this->currentLocale() === $locale,
+                       'text-navy hover:bg-surface-muted' => $this->currentLocale() !== $locale,
                    ])>
                     <span class="text-lg">{{ $locale === 'en' ? '🇬🇧' : '🇷🇴' }}</span>
                     <span class="font-medium">{{ __('nav.lang_' . $locale) }}</span>
@@ -46,8 +46,8 @@ new class extends Component
             <a href="{{ locale_switch_url($locale) }}"
                @class([
                    'w-full flex items-center gap-3 px-3 py-2 text-sm rounded-lg font-medium',
-                   'bg-primary text-white' => $this->currentLocale() === $locale,
-                   'text-white hover:bg-primary/40' => $this->currentLocale() !== $locale,
+                   'bg-navy text-white' => $this->currentLocale() === $locale,
+                   'text-navy hover:bg-surface-muted' => $this->currentLocale() !== $locale,
                ])>
                 <span class="text-lg">{{ $locale === 'en' ? '🇬🇧' : '🇷🇴' }}</span>
                 <span>{{ __('nav.lang_' . $locale) }}</span>
